@@ -1,0 +1,147 @@
+.container {
+    display: grid;
+
+    /*3 columnas*/
+    grid-template-columns: minmax(120px,120px) minmax(300px, 2fr) 1fr;
+
+    /*5 filas*/
+    grid-template-rows: 60px 1fr 1fr 1fr 40px;
+
+    /*areas del layout*/
+    grid-template-areas: "header header header" 
+                         "nav widget1 widget3"
+                         "nav widget2 widget3"
+                         "nav anuncio anuncio"
+                         "footer footer footer";
+
+    column-gap: 15px;
+    row-gap: 5px;
+    min-height: 100vh; 
+}
+
+/*asignación de areas a cada div*/
+.i-header {
+    grid-area: header;
+}
+.i-nav {
+    grid-area: nav;
+    background-color: #ddcccc;
+    border-right: 1px solid #e5e7eb;
+    padding: 20px 10px;
+    margin-left: 5px;
+    font-weight: 500;
+    box-shadow: 4px 0 12px rgba(0, 0, 0, 0.2);
+}
+.i-widget-1 {
+    grid-area: widget1;
+    background-color: #3b82f6;
+    color:#fff;
+    padding: 20px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+.i-widget-2 {
+    grid-area: widget2;
+    display: grid;
+    place-items: center; /*posiciona en el centro*/
+    background-color: #10b981;
+    color: #fff;
+    font-size: 1.5rem;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+.i-widget-3 {
+    grid-area: widget3;
+    background-color: #f59e0b;
+    color:#fff;
+    padding: 20px;
+    margin-right: 5px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+.i-widget-4 {
+    grid-column: 3;
+    grid-row: 4; 
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+    color:#0e0d0d;
+    padding: 20px;
+    margin-right: 5px; 
+}
+.i-anuncio {
+    grid-column: 2 / 4;
+    grid-row: 4;
+    position: relative;
+    z-index: 1;
+    background: rgba(99, 102, 241, 0.85);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    color: #fff;
+    padding: 20px;
+    margin-right: 5px;  
+}
+.i-footer {
+    grid-area: footer;
+    /*grid-column: 1 / -1; abarca desde la primera hasta la ultima columna*/
+}
+
+/*centra verticalmente el contenido*/
+.i-header,
+.i-footer {
+    display: grid;
+    align-items: center;
+    background-color: #111827;
+    color: #f9fafb;
+    font-size: 1.1rem;
+    padding: 0 20px;
+}
+
+/*boton de notificacion*/
+.i-header {
+    position: relative; /*referencia para el posicionamiento del boton*/
+    grid-template-columns: 1fr auto;
+}
+.notificacion {
+    position: static;
+    top: 8px;
+    right:8px;
+    z-index: 10; /*por encima del logo*/
+    justify-self: end;
+    padding: 6px 10px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background-color: #02021d;
+}
+
+/*Estilos base globales*/
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: #f3f4f6;
+}
+.container > div:not(.i-header,.i-footer) {
+    border-radius: 10px;
+}
+
+/*media query*/
+@media (max-width: 700px) {
+    .container { /*redefinir el grid*/
+        grid-template-columns: 1fr; /*se reorganiza en una sola columna*/
+        grid-template-rows: auto;
+        grid-template-areas: "header" "nav" "widget1" "widget2" "widget3" "widget4" "anuncio" "footer";
+    }
+    
+    /*reset de elementos que usan lineas*/
+    .i-widget-4,
+    .i-anuncio {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    /*espaciado lateral*/
+    .container > div:not(.i-header):not(.i-footer) {
+        margin-left: 12px;
+        margin-right: 12px;
+    }        
+}
